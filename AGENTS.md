@@ -13,7 +13,8 @@ A rule goes here only when a linter cannot enforce it. Anything mechanically che
 Every rule has the same shape: what to do, then examples, then why, then any exception. A rule gets
 a ✅ and a ❌ example when following it is visible in the changed lines alone — a name, a path, an
 import, a construct. A rule that depends on anything else — other call sites, the requirement, what
-was run — gets none. A new rule follows the same shape.
+was run — gets none. Before adding, changing or removing a rule, follow the `agents-md` skill in
+[`.claude/skills/agents-md`](.claude/skills/agents-md/SKILL.md).
 
 ## General
 
