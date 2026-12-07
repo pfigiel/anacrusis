@@ -112,7 +112,8 @@ jobs:
       # The preview's address must be known before it deploys, since the preview API only accepts it.
       - if: github.event_name == 'pull_request'
         run: |
-          pnpm --silent vercel alias set "$URL" "${WEB_ORIGIN#https://}" --token "$VERCEL_TOKEN"
+          pnpm --silent vercel alias set "$URL" "${WEB_ORIGIN#https://}" --scope "$VERCEL_ORG_ID" \
+            --token "$VERCEL_TOKEN"
           gh pr comment "$PR" --edit-last --create-if-none --body "Preview: $WEB_ORIGIN"
         env:
           GH_TOKEN: ${{ github.token }}
