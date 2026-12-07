@@ -21,6 +21,9 @@
     "deps:audit": "pnpm audit --audit-level high",
     "format": "prettier --write --cache .",
     "format:check": "prettier --check --cache .",
+    "setup:github": "scripts/setup/github.sh",
+    "setup:vercel": "scripts/setup/vercel.sh",
+    "vercel": "pnpm dlx vercel@68.6.0",
     "prepare": "husky"
   },
   "devDependencies": {

@@ -54,7 +54,8 @@ Every task runs through turbo, so it covers each package that defines it.
   `pnpm e2e`.
 - **On push** — `deps:audit`.
 - **On a pull request** — Prettier, ESLint, Stylelint, `type:check`, `knip`, the build and the e2e
-  suite, in [CI](.github/workflows/ci.yml).
+  suite, in [CI](.github/workflows/ci.yml), then a preview deploy of the web app to Vercel.
+- **On a push to `main`** — the same checks, then a production deploy of the web app.
 
 ## Setting up a new project
 
@@ -63,6 +64,10 @@ their order and the steps no script can take. Each script sets state rather than
 running one again is safe and brings back whatever drifted.
 
 1. Create an empty GitHub repository and add it as the `origin` remote.
-2. Sign `gh` in to an account that administers the repository, and run `scripts/setup/github.sh`. It
+2. Sign `gh` in to an account that administers the repository, and run `pnpm setup:github`. It
    allows only merge commits, taking their subject from the pull request's title and their body from
    its description.
+3. Run `pnpm setup:vercel` and answer what it asks: a Vercel sign-in in the browser, the team to own
+   the project, and a token you create in the Vercel dashboard for GitHub Actions to deploy with. It
+   creates the Vercel project for the web app and gives GitHub Actions the secrets to deploy it: a
+   preview for every pull request, production from `main`.

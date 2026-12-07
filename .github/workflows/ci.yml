@@ -1,12 +1,43 @@
 name: ci
 on:
   pull_request:
+  push:
+    branches: [main]
 permissions:
   contents: read
-# A new push to a pull request supersedes the run before it.
+# A new push supersedes the run before it, deploy included.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   checks:
     uses: ./.github/workflows/checks.yml
+  deploy-web:
+    name: deploy the web app
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      TARGET: ${{ github.event_name == 'push' && 'production' || 'preview' }}
+      PROD: ${{ github.event_name == 'push' && '--prod' || '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm --silent vercel pull --yes --environment "$TARGET" --token "$VERCEL_TOKEN"
+      - run: pnpm --silent vercel build $PROD --token "$VERCEL_TOKEN"
+      - id: deploy
+        run:
+          echo "url=$(pnpm --silent vercel deploy --prebuilt $PROD --token "$VERCEL_TOKEN")" >>
+          "$GITHUB_OUTPUT"
+      - if: github.event_name == 'pull_request'
+        run: |
+          gh pr comment "$PR" --edit-last --create-if-none --body "Preview: $URL"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          URL: ${{ steps.deploy.outputs.url }}
