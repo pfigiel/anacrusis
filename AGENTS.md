@@ -457,8 +457,17 @@ author's, whoever drafted it.
 
 ### Pull requests
 
-Write a pull request description from [PULL_REQUEST_TEMPLATE.md](PULL_REQUEST_TEMPLATE.md): the same
-headings in the same order, each filled as the template asks, and nothing added around them.
+Title a pull request as a commit subject, and write its description from
+[PULL_REQUEST_TEMPLATE.md](PULL_REQUEST_TEMPLATE.md): the same headings in the same order, each
+filled as the template asks, and nothing added around them.
+
+- ✅ `feat(web): sign in with Google`
+- ❌ `Google sign-in`; `feat/google-sign-in`; `WIP`
+
+A pull request lands as a merge commit, neither squashed nor rebased, and GitHub takes the merge
+commit's subject from the title: `feat(web): sign in with Google (#5)`. The title then follows
+[Commits](#commits), so the merge reads like every other commit and the commits beneath it stay in
+the history.
 
 The author writes every section except Screenshots from what the work actually did, leaving no
 placeholder for someone else. The description stays under 300 words, not counting the title and
