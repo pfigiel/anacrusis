@@ -374,6 +374,13 @@ Both of those hide the next advisory as well. Delete a waiver in the change that
 
 ## Workflow
 
+### Branches
+
+Commit and push straight to `main`, and open a branch only when asked for one or for a pull request.
+
+These are private projects with one developer, where a branch adds a round trip and no reviewer.
+Where a pull request is asked for, [Pull requests](#pull-requests) says how it lands.
+
 ### Commits
 
 Write the subject as `type(scope): what changes`, in lower case and the imperative, without a full
