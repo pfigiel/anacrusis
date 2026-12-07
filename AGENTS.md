@@ -3,7 +3,9 @@
 Rules for anyone writing code in this repository, human or agent. Every coding agent loads this file
 automatically; `CLAUDE.md` is a symlink to it. The repository is one pnpm workspace run through
 turbo: `apps/*` are the applications, `packages/*` are the libraries and shared configuration they
-build on. How the workspace is run — commands, git hooks — is in [README.md](README.md).
+build on. How the workspace is run — commands, git hooks — is in [README.md](README.md), and so is
+[setting up a new project](README.md#setting-up-a-new-project): a step an agent takes there by hand,
+such as a repository setting, goes into a setup script before the work is done.
 
 A rule goes here only when a linter cannot enforce it. Anything mechanically checkable belongs in
 `@anacrusis/eslint-config`, `.prettierrc.json`, `.stylelintrc.json` or `packages/tsconfig`.
