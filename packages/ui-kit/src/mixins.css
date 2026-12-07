@@ -1,0 +1,23 @@
+@define-mixin transition {
+  transition-duration: var(--an-motion-duration);
+  transition-timing-function: var(--an-motion-easing);
+}
+
+@define-mixin text $size {
+  font-size: var(--an-text-font-size-$(size));
+  line-height: var(--an-text-line-height);
+}
+
+@define-mixin heading $size {
+  font-size: var(--an-heading-font-size-$(size));
+  font-weight: var(--an-font-weight-bold);
+  line-height: var(--an-heading-line-height);
+  letter-spacing: var(--an-heading-letter-spacing);
+}
+
+/* Puts an element on a level of the surface ladder: globals.css picks it by nesting, a popover portalled out of the page names its own. */
+@define-mixin surface $level {
+  --an-surface-background-color: var(--an-surface-$(level)-background-color);
+
+  background-color: var(--an-surface-background-color);
+}

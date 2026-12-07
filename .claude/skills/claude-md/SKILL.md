@@ -1,49 +1,75 @@
 ---
-name: agents-md
+name: claude-md
 description:
-  How to add, change, move or remove a rule in an AGENTS.md (CLAUDE.md is a symlink to it), and how
-  to keep the file balanced as it grows. Use whenever an edit touches any AGENTS.md or CLAUDE.md in
-  this repo — "add a rule", "document this convention", "write this down for agents", "remember to
-  always…", "update the coding standards" — and when asked to review, clean up or split one, even if
-  the request does not name the file.
+  How to add, change, move or remove a rule in this repo's CLAUDE.md files — the root one for shared
+  rules and one per app or package for its own — and how to keep them balanced as they grow. Use
+  whenever an edit touches any CLAUDE.md in this repo — "add a rule", "document this convention",
+  "write this down for agents", "remember to always…", "update the coding standards" — and when
+  asked to review, clean up or split one, even if the request does not name the file.
 ---
 
-# Maintaining AGENTS.md
+# Maintaining CLAUDE.md
 
-`AGENTS.md` is loaded in full into every agent session, so every line costs context in every task,
-and every rule competes with the others for attention. The aim is a file where each rule is easy to
-find, says what to do in its first sentence, and weighs about as much as its neighbours.
+The rules are split across files:
+
+- **The root `CLAUDE.md`** holds the rules shared across the workspace. It is loaded in full into
+  every agent session, so every line costs context in every task.
+- **A folder's own `CLAUDE.md`** — `apps/web`, `apps/backend`, `packages/ui-kit` — holds the rules
+  for that app or package alone. Claude Code loads it on top of the root one while working in that
+  folder, and never sees it otherwise.
+
+The root preamble lists every nested file. The aim is files where each rule is easy to find, says
+what to do in its first sentence, and weighs about as much as its neighbours.
 
 Work through the steps in order, then run the checklist at the end before reporting the change.
 
 ## 1. Decide whether it belongs here
 
-A rule goes into `AGENTS.md` only when all of these hold:
+A rule goes into `CLAUDE.md` only when all of these hold:
 
 - **A tool cannot enforce it.** If ESLint, Stylelint, Prettier, TypeScript or knip can check it, add
   it to that tool's config instead. A rule that lint enforces may keep a line in the file only when
   knowing it up front saves a failed lint run, and then only as part of a wider rule.
 - **It applies beyond one change.** A decision about a single feature belongs in that feature's code
   or pull request.
-- **It is not already here.** Search the file for the concept under every name it might go by. If a
-  rule covers it, extend that rule rather than adding a neighbour.
+- **It is not already here.** Search every `CLAUDE.md` for the concept under every name it might go
+  by. If a rule covers it, extend that rule rather than adding a neighbour.
 - **It is not a one-time setup step.** Those go into a script under `scripts/setup` and the README's
   "Setting up a new project" list.
 
 ## 2. Place it
 
-The file has one `#` title, a short preamble, `##` sections and `###` rules. Nothing else: no
+### Pick the file
+
+Ask where the code the rule governs can live.
+
+- **More than one app or package** — naming, structure, React, styling, workflow: the root file.
+- **One app or package only** — routes in `apps/web`, Hono sub-apps in `apps/backend`, Mantine
+  wrappers in `packages/ui-kit`: that folder's `CLAUDE.md`.
+- **One folder with no `CLAUDE.md` yet:** create one in the same shape as the existing nested files
+  — a `# Coding standards: <path>` title and the preamble they share — and add it to the list in the
+  root preamble.
+
+A rule in a nested file reaches only agents working in that folder. When a rule is needed by someone
+working elsewhere — a styling rule the web app's own CSS modules follow as much as ui-kit's — it
+belongs in the root, even if it started in one folder. When a rule stops applying to more than one
+folder, move it down; when it starts to, move it up. A nested file left with no rules is deleted
+with its line in the root preamble.
+
+### Pick the place in the file
+
+Every file has one `#` title, a short preamble, `##` sections and `###` rules. Nothing else: no
 `####`, no prose directly under a `##`, no rule outside a section.
 
 - **Pick the section by what the rule governs**, not by where the request came from. A naming rule
-  for React components goes under Naming, not Frontend.
+  for React components goes under Naming, not React.
 - **Open a new section** only when the rule fits none and at least two rules will live there. One
   orphan rule goes into the nearest section.
 - **Give each rule a unique name** across the whole file: headings become anchors, and two rules
-  called "Domains" collide.
-- **Move a rule to a nested `AGENTS.md`** (for example `apps/web/AGENTS.md`, with a `CLAUDE.md`
-  symlink beside it) when it applies only inside that folder and the root file is past its budget.
-  Rules that apply anywhere in the repo stay in the root.
+  called "Domains" collide. Keep names unique across files too, so a name says which rule it is.
+- **Link across files by relative path and anchor**, from the file that links:
+  `[Localisation](apps/web/CLAUDE.md#localisation)` from the root, `[YAGNI](../../CLAUDE.md#yagni)`
+  from a nested file.
 
 ## 3. Write it in the shape
 
@@ -97,14 +123,14 @@ Agents copy examples more closely than they follow prose, so an example teaches 
 - **Calm imperatives.** No MUST, NEVER or IMPORTANT in capitals: current models follow instructions
   closely, and shouting makes them over-apply a rule to cases it was not meant for.
 - **One term per concept**, the one the file already uses. A synonym reads as a different concept.
-- **Say the rule once.** Link to the rule that owns a concept (`[YAGNI](#yagni)`) instead of
-  restating it.
+- **Say the rule once,** in one file. Link to the rule that owns a concept (`[YAGNI](#yagni)`)
+  instead of restating it, and never copy a root rule into a nested file.
 - **Match the prose of the rest of the file:** English, wrapped by Prettier at 100 columns.
 
 ## 4. Keep the file balanced
 
-These are budgets, not targets. When a change pushes past one, rebalance in the same change rather
-than leaving it for later.
+These are budgets, not targets, and each applies to every `CLAUDE.md` on its own. When a change
+pushes past one, rebalance in the same change rather than leaving it for later.
 
 | Measure                         | Budget                   | When exceeded                                                               |
 | ------------------------------- | ------------------------ | --------------------------------------------------------------------------- |
@@ -112,8 +138,9 @@ than leaving it for later.
 | Example lines in one rule       | about 4                  | Keep the most telling pair, drop the rest.                                  |
 | Code lines in one rule          | about 20                 | Shrink the example to the smallest construct that shows the rule.           |
 | Rules in one section            | about 8                  | Split the section along a seam it already has.                              |
-| One section's share of the file | about a third            | Split the section, or move it into a nested `AGENTS.md`.                    |
-| The whole file                  | about 24 KB (~6k tokens) | Move folder-specific sections into nested `AGENTS.md` files.                |
+| One section's share of the file | about a third            | Split the section, or move its folder-specific rules to that folder's file. |
+| The root file                   | about 24 KB (~6k tokens) | Move rules that apply to one folder into that folder's file.                |
+| A nested file                   | about 12 KB (~3k tokens) | It is loaded on top of the root, so trim it before it grows past half.      |
 
 When a change adds a rule, also look for one to take away: a rule a tool now enforces, a rule about
 code that no longer exists, or two rules that say the same thing.
@@ -122,13 +149,16 @@ code that no longer exists, or two rules that say the same thing.
 
 Before reporting the change, confirm each of these and fix what fails:
 
+- [ ] Each rule sits in the right file: the root for rules shared across folders, a folder's own
+      file for rules about that folder alone.
+- [ ] The root preamble's list matches the nested files that exist.
 - [ ] Only `#`, `##` and `###` headings; every `###` sits under a `##`; no prose directly under a
       `##`.
-- [ ] Every `###` name is unique in the file.
+- [ ] Every `###` name is unique across all `CLAUDE.md` files, and every cross-file link resolves.
 - [ ] Each changed rule opens with an imperative that works alone.
 - [ ] Each changed shape rule has a ✅ followed by a ❌; no policy rule has examples.
 - [ ] At most one `Exception:` paragraph per rule, and it is last.
 - [ ] No rule, section or file is past its budget in the table above.
 - [ ] Prettier passes on the file.
-- [ ] The report to the user names each rule added, changed, moved or removed, and any budget the
-      change brought close to its limit.
+- [ ] The report to the user names each rule added, changed, moved or removed, in which file, and
+      any budget the change brought close to its limit.

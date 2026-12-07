@@ -1,7 +1,60 @@
 # anacrusis
 
-The base new projects start from: the workspace, its tooling and the [coding standards](AGENTS.md)
-they share.
+The base new projects start from: the workspace, its tooling and the [coding standards](CLAUDE.md)
+they share. Out of the box it is a hello world: a web app whose home screen calls the API's health
+check and shows whether it answered.
+
+One pnpm workspace run through turbo:
+
+| Package                                              | What it is                                 |
+| ---------------------------------------------------- | ------------------------------------------ |
+| [`apps/web`](apps/web)                               | The application — Vite, React, TanStack    |
+| [`apps/backend`](apps/backend)                       | The API — Hono                             |
+| [`apps/e2e`](apps/e2e)                               | End-to-end tests — Playwright              |
+| [`packages/eslint-config`](packages/eslint-config)   | Shared ESLint presets and rules of our own |
+| [`packages/postcss-config`](packages/postcss-config) | Shared PostCSS plugins                     |
+| [`packages/tsconfig`](packages/tsconfig)             | Shared TypeScript presets                  |
+
+Coding standards are in [CLAUDE.md](CLAUDE.md), which Claude Code loads automatically.
+
+## Prerequisites
+
+- [**nvm**](https://github.com/nvm-sh/nvm#installing-and-updating) — manages Node versions.
+- [**Node**](https://nodejs.org) — the version in [`.nvmrc`](.nvmrc), which `nvm use` installs.
+- [**pnpm**](https://pnpm.io/installation) — the version pinned as `packageManager` in
+  [`package.json`](package.json).
+
+## Getting started
+
+1. `nvm use`
+2. `pnpm install` — also installs the git hooks below.
+3. `pnpm dev` — serves the app at http://localhost:5173 and the API at http://localhost:3000
+   (`GET /api/health`).
+
+## Commands
+
+Every task runs through turbo, so it covers each package that defines it.
+
+| Command           | What it does                                   |
+| ----------------- | ---------------------------------------------- |
+| `pnpm dev`        | Runs each package's dev server                 |
+| `pnpm build`      | Builds every package                           |
+| `pnpm preview`    | Builds, then serves the build                  |
+| `pnpm e2e`        | End-to-end tests                               |
+| `pnpm lint`       | ESLint                                         |
+| `pnpm lint:css`   | Stylelint over every CSS file                  |
+| `pnpm type:check` | `tsc --noEmit`                                 |
+| `pnpm knip`       | Reports unused files, exports and dependencies |
+| `pnpm deps:audit` | Fails on a high or critical advisory           |
+| `pnpm format`     | Prettier, writing in place                     |
+
+## What runs without you asking
+
+- **On commit** — Prettier, Stylelint, ESLint, `type:check` and `knip` over what you staged, then
+  `pnpm e2e`.
+- **On push** — `deps:audit`.
+- **On a pull request** — Prettier, ESLint, Stylelint, `type:check`, `knip`, the build and the e2e
+  suite, in [CI](.github/workflows/ci.yml).
 
 ## Setting up a new project
 

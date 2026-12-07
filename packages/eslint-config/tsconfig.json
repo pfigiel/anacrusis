@@ -1,0 +1,4 @@
+{
+  "extends": "@anacrusis/tsconfig/node.json",
+  "include": ["index.ts", "rules", "eslint.config.ts"]
+}

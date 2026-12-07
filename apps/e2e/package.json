@@ -1,0 +1,20 @@
+{
+  "name": "@anacrusis/e2e",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "e2e": "playwright install chromium && playwright test",
+    "lint": "eslint .",
+    "type:check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@anacrusis/eslint-config": "workspace:*",
+    "@anacrusis/tsconfig": "workspace:*",
+    "@playwright/test": "1.65.1",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "jiti": "catalog:",
+    "typescript": "catalog:"
+  }
+}

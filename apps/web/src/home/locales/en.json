@@ -1,0 +1,8 @@
+{
+  "title": "Hello, world",
+  "api": {
+    "checking": "Checking the API…",
+    "up": "The API is up",
+    "down": "The API is not responding"
+  }
+}

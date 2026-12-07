@@ -1,0 +1,14 @@
+.root {
+  color: var(--an-text-color-default);
+}
+
+@each $size in sm, md, lg {
+  .$(size) {
+    @mixin heading $(size);
+  }
+}
+
+.sm,
+.md {
+  font-weight: var(--an-font-weight-semibold);
+}

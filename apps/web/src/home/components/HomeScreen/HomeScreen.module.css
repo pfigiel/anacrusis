@@ -1,0 +1,6 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--an-spacing-md);
+  align-items: flex-start;
+}

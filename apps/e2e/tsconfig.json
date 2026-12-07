@@ -1,0 +1,4 @@
+{
+  "extends": "@anacrusis/tsconfig/node.json",
+  "include": ["playwright.config.ts", "support", "tests", "eslint.config.ts"]
+}

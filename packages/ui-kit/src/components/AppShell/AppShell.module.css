@@ -1,0 +1,10 @@
+.root {
+  --app-shell-padding: var(--an-spacing-lg);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--an-spacing-lg);
+  border-bottom-color: var(--an-border-color);
+}
