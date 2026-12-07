@@ -1,4 +1,7 @@
 export { UiProvider } from './theme/UiProvider'
 export { AppShell } from './components/AppShell'
 export { Badge } from './components/Badge'
+export { Button } from './components/Button'
+export { Checkbox } from './components/Checkbox'
 export { Heading } from './components/Heading'
+export { TextInput } from './components/TextInput'

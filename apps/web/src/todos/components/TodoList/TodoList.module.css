@@ -1,0 +1,27 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--an-spacing-md);
+}
+
+.form {
+  display: flex;
+  gap: var(--an-spacing-sm);
+  align-items: flex-end;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--an-spacing-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: var(--an-spacing-md);
+  align-items: center;
+  justify-content: space-between;
+}
