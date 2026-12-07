@@ -43,9 +43,51 @@ jobs:
           name: e2e-traces
           path: apps/e2e/test-results
           retention-days: 7
+  deploy-api:
+    name: deploy the API
+    needs: e2e
+    runs-on: ubuntu-latest
+    env:
+      NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+      NEON_PROJECT_ID: ${{ secrets.NEON_PROJECT_ID }}
+      # A pull request gets a database branch of its own, copied from main and deleted on close.
+      BRANCH:
+        ${{ github.event_name == 'push' && 'main' || format('pr-{0}',
+        github.event.pull_request.number) }}
+    outputs:
+      api-url: ${{ steps.url.outputs.api-url }}
+      web-origin: ${{ steps.origin.outputs.web-origin }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      # shortcut: assumes production is on vercel.app; a custom domain needs another preview host.
+      - id: origin
+        run: |
+          origin=${{ vars.WEB_ORIGIN }}
+          [ "$BRANCH" = main ] || origin=${origin%.vercel.app}-$BRANCH.vercel.app
+          echo "web-origin=$origin" >> "$GITHUB_OUTPUT"
+      - run:
+          pnpm --silent neon branches get "$BRANCH" --project-id "$NEON_PROJECT_ID" >/dev/null 2>&1
+          || pnpm --silent neon branches create --name "$BRANCH" --parent main --project-id
+          "$NEON_PROJECT_ID"
+      - name: migrate the database
+        run: |
+          DATABASE_URL=$(pnpm --silent neon connection-string "$BRANCH" --project-id "$NEON_PROJECT_ID")
+          echo "::add-mask::$DATABASE_URL"
+          DATABASE_URL="$DATABASE_URL" pnpm --filter @anacrusis/backend db:migrate
+      - run:
+          pnpm --silent neon deploy --config apps/backend/neon.ts --branch "$BRANCH" --project-id
+          "$NEON_PROJECT_ID" --yes --no-env-pull
+        env:
+          WEB_ORIGIN: ${{ steps.origin.outputs.web-origin }}
+      - id: url
+        run: |
+          url=$(pnpm --silent neon functions get api --branch "$BRANCH" --project-id "$NEON_PROJECT_ID" -o json |
+            node -p "JSON.parse(require('fs').readFileSync(0)).invocation_url.replace(/\/$/, '') + '/api'")
+          echo "api-url=$url" >> "$GITHUB_OUTPUT"
   deploy-web:
     name: deploy the web app
-    needs: e2e
+    needs: deploy-api
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -56,6 +98,8 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       TARGET: ${{ github.event_name == 'push' && 'production' || 'preview' }}
       PROD: ${{ github.event_name == 'push' && '--prod' || '' }}
+      VITE_API_URL: ${{ needs.deploy-api.outputs.api-url }}
+      WEB_ORIGIN: ${{ needs.deploy-api.outputs.web-origin }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
@@ -65,9 +109,18 @@ jobs:
         run:
           echo "url=$(pnpm --silent vercel deploy --prebuilt $PROD --token "$VERCEL_TOKEN")" >>
           "$GITHUB_OUTPUT"
+      # The preview's address must be known before it deploys, since the preview API only accepts it.
       - if: github.event_name == 'pull_request'
         run: |
-          gh pr comment "$PR" --edit-last --create-if-none --body "Preview: $URL"
+          # Through the REST API: the CLI's alias command needs the token's user, which a team token lacks.
+          api="https://api.vercel.com"
+          auth="Authorization: Bearer $VERCEL_TOKEN"
+          id=$(curl -fsS -H "$auth" "$api/v13/deployments/${URL#https://}?teamId=$VERCEL_ORG_ID" |
+            node -p "JSON.parse(require('fs').readFileSync(0)).id")
+          curl -fsS -X POST -H "$auth" -H "Content-Type: application/json" \
+            -d "{\"alias\": \"${WEB_ORIGIN#https://}\"}" \
+            "$api/v2/deployments/$id/aliases?teamId=$VERCEL_ORG_ID" >/dev/null
+          gh pr comment "$PR" --edit-last --create-if-none --body "Preview: $WEB_ORIGIN"
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}

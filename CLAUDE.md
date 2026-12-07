@@ -416,6 +416,5 @@ commit's subject from the title: `feat(web): sign in with Google (#5)`. The titl
 [Commits](#commits), so the merge reads like every other commit and the commits beneath it stay in
 the history.
 
-The author writes every section except Screenshots from what the work actually did, leaving no
-placeholder for someone else. The description stays under 300 words, not counting the title and
-screenshots.
+The author writes every section from what the work actually did, leaving no placeholder for someone
+else. The description stays under 300 words, not counting the title.

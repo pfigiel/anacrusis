@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
-import { apiPort, apiUrl, appPort, appUrl } from './support/servers'
+import { apiPort, apiUrl, appPort, appUrl, databaseUrl } from './support/servers'
 
 const repoRoot = new URL('../..', import.meta.url).pathname
 
@@ -21,7 +21,8 @@ export default defineConfig({
       reuseExistingServer,
       env: {
         PORT: String(apiPort),
-        E2E_WEB_ORIGIN: appUrl,
+        WEB_ORIGIN: appUrl,
+        DATABASE_URL: databaseUrl,
       },
     },
     {
