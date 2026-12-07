@@ -7,7 +7,7 @@
   "type": "module",
   "packageManager": "pnpm@11.17.0",
   "engines": {
-    "node": "26.14.0"
+    "node": "24.23.0"
   },
   "scripts": {
     "dev": "turbo run dev",
@@ -21,7 +21,9 @@
     "deps:audit": "pnpm audit --audit-level high",
     "format": "prettier --write --cache .",
     "format:check": "prettier --check --cache .",
+    "neon": "pnpm dlx neon@9.15.0",
     "setup:github": "scripts/setup/github.sh",
+    "setup:neon": "scripts/setup/neon.sh",
     "setup:vercel": "scripts/setup/vercel.sh",
     "vercel": "pnpm dlx vercel@68.6.0",
     "prepare": "husky"

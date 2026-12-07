@@ -7,7 +7,7 @@ allowBuilds:
   esbuild: true
 
 catalog:
-  '@types/node': 26.6.11
+  '@types/node': 24.19.4
   '@vitejs/plugin-react': 6.0.5
   clsx: 2.1.1
   eslint: 10.8.1

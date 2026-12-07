@@ -1,0 +1,28 @@
+name: preview cleanup
+on:
+  pull_request:
+    types: [closed]
+permissions:
+  contents: read
+jobs:
+  cleanup:
+    name: delete the preview
+    runs-on: ubuntu-latest
+    env:
+      NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+      NEON_PROJECT_ID: ${{ secrets.NEON_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      BRANCH: pr-${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      # Deleting the database branch takes the preview API deployed on it along.
+      - run: |
+          if pnpm --silent neon branches get "$BRANCH" --project-id "$NEON_PROJECT_ID" >/dev/null 2>&1; then
+            pnpm --silent neon branches delete "$BRANCH" --project-id "$NEON_PROJECT_ID"
+          fi
+      # A pull request closed before its first preview deployed has no alias to remove.
+      - run: |
+          origin=${{ vars.WEB_ORIGIN }}
+          host=${origin#https://}
+          pnpm --silent vercel alias rm "${host%.vercel.app}-$BRANCH.vercel.app" --yes --token "$VERCEL_TOKEN" || true

@@ -28,6 +28,9 @@ org_id=$(vercel teams list --json |
 
 gh secret set VERCEL_ORG_ID --body "$org_id"
 gh secret set VERCEL_PROJECT_ID --body "$project_id"
+web_origin=$(vercel api "/v9/projects/$project_id/domains" |
+  node -p "'https://' + JSON.parse(require('fs').readFileSync(0)).domains[0].name")
+gh variable set WEB_ORIGIN --body "$web_origin"
 echo "Create a token at https://vercel.com/account/settings/tokens scoped to $team, and paste it below."
 gh secret set VERCEL_TOKEN
 

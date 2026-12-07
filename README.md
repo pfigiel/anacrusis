@@ -23,13 +23,15 @@ Coding standards are in [CLAUDE.md](CLAUDE.md), which Claude Code loads automati
 - [**Node**](https://nodejs.org) — the version in [`.nvmrc`](.nvmrc), which `nvm use` installs.
 - [**pnpm**](https://pnpm.io/installation) — the version pinned as `packageManager` in
   [`package.json`](package.json).
+- [**Docker**](https://docs.docker.com/get-docker/) — runs the local Postgres the API connects to;
+  keep it running for `pnpm dev`, `pnpm e2e` and every commit.
 
 ## Getting started
 
 1. `nvm use`
 2. `pnpm install` — also installs the git hooks below.
 3. `pnpm dev` — serves the app at http://localhost:5173 and the API at http://localhost:3000
-   (`GET /api/health`).
+   (`GET /api/health`), starting the local Postgres in Docker first.
 
 ## Commands
 
@@ -71,3 +73,8 @@ running one again is safe and brings back whatever drifted.
    the project, and a token you create in the Vercel dashboard for GitHub Actions to deploy with. It
    creates the Vercel project for the web app and gives GitHub Actions the secrets to deploy it: a
    preview for every pull request, production from `main`.
+4. Run `pnpm setup:neon` and answer what it asks: a Neon sign-in in the browser and, the first time,
+   the region. It creates the Neon project with the database and gives GitHub Actions the secrets to
+   migrate and deploy the API: production from `main`, and for every pull request a preview on a
+   database branch of its own, which the web app's preview calls and which goes when the pull
+   request closes.

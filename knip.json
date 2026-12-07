@@ -1,6 +1,11 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "includeEntryExports": true,
+  // Neon's CLI reads both default exports, and knip has no plugin for it.
+  "ignoreIssues": {
+    "apps/backend/neon.ts": ["exports"],
+    "apps/backend/src/function.ts": ["exports"]
+  },
   "postcss": {
     "config": ["postcss.config.ts"]
   },
@@ -11,7 +16,7 @@
       }
     },
     "apps/backend": {
-      "entry": ["src/main.ts"]
+      "entry": ["src/main.ts", "src/function.ts", "neon.ts"]
     }
   }
 }

@@ -1,4 +1,4 @@
 {
   "extends": "@anacrusis/tsconfig/node.json",
-  "include": ["src", "eslint.config.ts"]
+  "include": ["src", "eslint.config.ts", "neon.ts", "drizzle.config.ts"]
 }
