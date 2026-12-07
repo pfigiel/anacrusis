@@ -1,5 +1,8 @@
 {
   "enabledPlugins": {
     "ponytail@ponytail": true
+  },
+  "permissions": {
+    "deny": ["Read(./secrets)"]
   }
 }
