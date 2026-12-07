@@ -22,8 +22,12 @@ jobs:
           if pnpm --silent neon branches get "$BRANCH" --project-id "$NEON_PROJECT_ID" >/dev/null 2>&1; then
             pnpm --silent neon branches delete "$BRANCH" --project-id "$NEON_PROJECT_ID"
           fi
-      # A pull request closed before its first preview deployed has no alias to remove.
+      # Through the REST API, as in ci.yml. A pull request closed before its first preview deployed has
+      # no alias to remove, which the API answers with 404.
       - run: |
           origin=${{ vars.WEB_ORIGIN }}
           host=${origin#https://}
-          pnpm --silent vercel alias rm "${host%.vercel.app}-$BRANCH.vercel.app" --yes --scope "$VERCEL_ORG_ID" --token "$VERCEL_TOKEN" || true
+          status=$(curl -sS -o /dev/null -w '%{http_code}' -X DELETE \
+            -H "Authorization: Bearer $VERCEL_TOKEN" \
+            "https://api.vercel.com/v2/aliases/${host%.vercel.app}-$BRANCH.vercel.app?teamId=$VERCEL_ORG_ID")
+          [ "$status" = 200 ] || [ "$status" = 404 ]
