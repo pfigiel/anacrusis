@@ -32,6 +32,8 @@ export const tokens = {
   spacing: { xs: '0.25rem', sm: '0.5rem', md: '1rem', lg: '1.5rem', xl: '2rem' },
   radius: { sm: '0.375rem', md: '0.625rem', full: '9999px' },
   shell: { header: { height: '3.5rem' } },
+  /** A single column of fields, such as sign-in. */
+  column: { width: { narrow: '24rem' } },
   motion: { duration: '200ms', easing: 'ease' },
 } as const
 

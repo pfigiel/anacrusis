@@ -9,6 +9,7 @@ allowBuilds:
 catalog:
   '@types/node': 24.19.4
   '@vitejs/plugin-react': 6.0.5
+  better-auth: 1.7.30
   clsx: 2.1.1
   eslint: 10.8.1
   jiti: 2.7.0
@@ -21,6 +22,10 @@ catalogs:
     react-dom: 19.2.8
     '@types/react': 19.2.18
     '@types/react-dom': 19.2.4
+
+overrides:
+  # @vercel/config's routing-utils pins 6.1.0, under GHSA-9wv6-86v2-598j; 6.3.0 fixes it in the same major.
+  '@vercel/routing-utils>path-to-regexp': 6.3.0
 
 # postcss-each re-parses each generated rule without its file, which Vite warns about; 1.1.0 is the
 # last release, so the patch hands PostCSS the nodes themselves.

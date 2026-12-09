@@ -1,16 +1,18 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "includeEntryExports": true,
-  // Neon's CLI reads both default exports, and knip has no plugin for it.
+  // Neon's and Vercel's CLIs read these exports, and knip has no plugin for either.
   "ignoreIssues": {
     "apps/backend/neon.ts": ["exports"],
-    "apps/backend/src/function.ts": ["exports"]
+    "apps/backend/src/function.ts": ["exports"],
+    "apps/web/vercel.ts": ["exports"]
   },
   "postcss": {
     "config": ["postcss.config.ts"]
   },
   "workspaces": {
     "apps/web": {
+      "entry": ["vercel.ts"],
       "tanstack-router": {
         "entry": ["src/routing/routeTree.gen.ts"]
       }

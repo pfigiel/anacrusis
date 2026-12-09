@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
-import { apiPort, apiUrl, appPort, appUrl, databaseUrl } from './support/servers'
+import { apiOrigin, apiPort, appPort, appUrl, databaseUrl, mailpitUrl } from './support/servers'
 
 const repoRoot = new URL('../..', import.meta.url).pathname
 
@@ -17,12 +17,13 @@ export default defineConfig({
     {
       command: 'pnpm --filter @anacrusis/backend dev',
       cwd: repoRoot,
-      url: `${apiUrl}/health`,
+      url: `${apiOrigin}/api/health`,
       reuseExistingServer,
       env: {
         PORT: String(apiPort),
         WEB_ORIGIN: appUrl,
         DATABASE_URL: databaseUrl,
+        MAILPIT_URL: mailpitUrl,
       },
     },
     {
@@ -31,7 +32,7 @@ export default defineConfig({
       url: appUrl,
       reuseExistingServer,
       env: {
-        VITE_API_URL: apiUrl,
+        API_ORIGIN: apiOrigin,
       },
     },
   ],
