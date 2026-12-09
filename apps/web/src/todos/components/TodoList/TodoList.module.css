@@ -10,6 +10,10 @@
   align-items: flex-end;
 }
 
+.input {
+  flex: 1;
+}
+
 .list {
   display: flex;
   flex-direction: column;
