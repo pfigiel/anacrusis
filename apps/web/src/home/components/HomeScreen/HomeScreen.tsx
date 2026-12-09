@@ -19,8 +19,10 @@ export const HomeScreen = () => {
 
   return (
     <div className={classes.root}>
-      <Heading order={1}>{t('home.title')}</Heading>
-      {apiStatus}
+      <header className={classes.intro}>
+        <Heading order={1}>{t('home.title')}</Heading>
+        {apiStatus}
+      </header>
       <TodoList />
     </div>
   )

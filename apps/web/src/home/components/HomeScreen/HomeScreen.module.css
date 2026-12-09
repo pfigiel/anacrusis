@@ -1,6 +1,15 @@
 .root {
   display: flex;
   flex-direction: column;
+  gap: var(--an-spacing-lg);
+  width: 100%;
+  max-width: var(--an-column-width-wide);
+  margin-inline: auto;
+}
+
+.intro {
+  display: flex;
   gap: var(--an-spacing-md);
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
 }

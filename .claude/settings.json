@@ -3,6 +3,6 @@
     "ponytail@ponytail": true
   },
   "permissions": {
-    "deny": ["Read(./secrets)"]
+    "deny": ["Read(./secrets)", "Read(**/.env.local)"]
   }
 }

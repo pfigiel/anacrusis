@@ -33,7 +33,12 @@ export const TodoList = () => {
     <section className={classes.root}>
       <Heading order={2}>{t('todos.title')}</Heading>
       <form className={classes.form} onSubmit={submit}>
-        <TextInput label={t('todos.new')} value={title} onChange={setTitle} />
+        <TextInput
+          label={t('todos.new')}
+          className={classes.input}
+          value={title}
+          onChange={setTitle}
+        />
         <Button type="submit">{t('todos.add')}</Button>
       </form>
       <ul className={classes.list}>

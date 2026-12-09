@@ -22,6 +22,8 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
+    // Same origin as in production, where vercel.ts rewrites /api, so the session cookie is first-party.
+    proxy: { '/api': process.env.API_ORIGIN ?? 'http://localhost:3000' },
   },
   preview: {
     port: 4173,

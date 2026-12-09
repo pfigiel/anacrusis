@@ -1,0 +1,40 @@
+{
+  "signIn": {
+    "title": "Sign in",
+    "submit": "Sign in",
+    "switch": "Create an account instead"
+  },
+  "signUp": {
+    "title": "Create an account",
+    "submit": "Create account",
+    "switch": "Sign in instead",
+    "sent": "Almost there: open the link we sent to {{email}} to confirm it."
+  },
+  "forgotPassword": {
+    "open": "Forgot your password?",
+    "title": "Reset your password",
+    "submit": "Send me a link",
+    "sent": "If {{email}} has an account, a link to reset its password is on its way."
+  },
+  "resetPassword": {
+    "title": "Choose a new password",
+    "submit": "Save password",
+    "done": "Your password is changed. Sign in with the new one.",
+    "invalid": "This link has expired or was already used. Ask for a new one."
+  },
+  "backToSignIn": "Back to sign in",
+  "name": "Name",
+  "email": "Email",
+  "password": "Password",
+  "newPassword": "New password",
+  "google": "Continue with Google",
+  "signOut": "Sign out",
+  "errors": {
+    "invalidCredentials": "Wrong email or password",
+    "notVerified": "Confirm your email first: we have sent you a new link.",
+    "passwordTooShort": "The password needs at least 8 characters",
+    "invalidEmail": "That is not an email address",
+    "google": "Google sign-in did not go through",
+    "unknown": "Something went wrong, try again"
+  }
+}

@@ -22,6 +22,7 @@
     "format": "prettier --write --cache .",
     "format:check": "prettier --check --cache .",
     "neon": "pnpm dlx neon@9.15.0",
+    "setup:auth": "scripts/setup/auth.sh",
     "setup:github": "scripts/setup/github.sh",
     "setup:neon": "scripts/setup/neon.sh",
     "setup:vercel": "scripts/setup/vercel.sh",

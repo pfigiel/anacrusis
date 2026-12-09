@@ -1,0 +1,18 @@
+.root {
+  --alert-radius: var(--an-radius-md);
+
+  padding: var(--an-spacing-sm) var(--an-spacing-md);
+}
+
+@each $tone in accent, danger {
+  .$(tone) {
+    --alert-bg: var(--an-$(tone)-color-subtle);
+    --alert-color: var(--an-$(tone)-color-default);
+  }
+}
+
+/* Mantine gives the message the body colour; a notice reads in its tone's. */
+.message {
+  color: var(--alert-color);
+  font-size: var(--an-text-font-size-sm);
+}

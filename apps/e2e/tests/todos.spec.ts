@@ -1,12 +1,13 @@
 import { expect, test } from '@playwright/test'
+import { signUp } from '../support/sign-up'
 
 test('a todo is added, ticked off and deleted, and each change survives a reload', async ({
   page,
 }) => {
-  // The e2e database lives as long as its container, so the title tells this run's todo apart.
-  const title = `Water the plants ${Date.now()}`
+  const title = 'Water the plants'
   const todo = page.getByRole('listitem').filter({ hasText: title })
 
+  await signUp(page)
   await page.goto('/')
   await page.getByLabel('New todo').fill(title)
   await page.getByRole('button', { name: 'Add' }).click()
@@ -24,4 +25,20 @@ test('a todo is added, ticked off and deleted, and each change survives a reload
   await page.reload()
   await expect(page.getByRole('heading', { name: 'Todos' })).toBeVisible()
   await expect(todo).toHaveCount(0)
+})
+
+test('a todo is seen only by the user who added it', async ({ browser, page }) => {
+  await signUp(page)
+  await page.goto('/')
+  await page.getByLabel('New todo').fill('Private errand')
+  await page.getByRole('button', { name: 'Add' }).click()
+  await expect(page.getByRole('listitem')).toHaveText(/Private errand/)
+
+  const other = await browser.newPage()
+  await signUp(other)
+  await other.goto('/')
+
+  await expect(other.getByRole('heading', { name: 'Todos' })).toBeVisible()
+  await expect(other.getByRole('listitem')).toHaveCount(0)
+  await other.close()
 })

@@ -1,11 +1,14 @@
 import { queryOptions } from '@tanstack/react-query'
+import { SignedOutError } from '@/auth/utils/signed-out-error'
 
 export type Todo = { id: number; title: string; done: boolean }
 
-const todosUrl = `${import.meta.env.VITE_API_URL}/todos`
+const todosUrl = '/api/todos'
 
 const send = async (url: string, init?: RequestInit) => {
   const response = await fetch(url, init)
+
+  if (response.status === 401) throw new SignedOutError(url)
 
   if (!response.ok)
     throw new Error(`${init?.method ?? 'GET'} ${url} failed with ${response.status}`)

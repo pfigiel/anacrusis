@@ -1,6 +1,7 @@
-import { asc, eq } from 'drizzle-orm'
+import { and, asc, eq } from 'drizzle-orm'
 import { Hono } from 'hono'
 import { validator } from 'hono/validator'
+import { signedIn, type SignedIn } from '../auth'
 import { db } from '../db'
 import { todosTable } from './db/todos-table'
 
@@ -22,12 +23,26 @@ const todoChange = validator('json', (value: { done?: unknown }, context) =>
     : context.text('Done must be a boolean', 400),
 )
 
-export const todos = new Hono()
+// Matched on the owner too, so a user changing someone else's id finds nothing.
+const ownTodo = (userId: string, id: number) =>
+  and(eq(todosTable.id, id), eq(todosTable.userId, userId))
+
+export const todos = new Hono<SignedIn>()
+  .use(signedIn)
   .get('/', async (context) =>
-    context.json(await db.select().from(todosTable).orderBy(asc(todosTable.id))),
+    context.json(
+      await db
+        .select()
+        .from(todosTable)
+        .where(eq(todosTable.userId, context.var.user.id))
+        .orderBy(asc(todosTable.id)),
+    ),
   )
   .post('/', newTodo, async (context) => {
-    const [todo] = await db.insert(todosTable).values(context.req.valid('json')).returning()
+    const [todo] = await db
+      .insert(todosTable)
+      .values({ ...context.req.valid('json'), userId: context.var.user.id })
+      .returning()
 
     return context.json(todo, 201)
   })
@@ -35,13 +50,13 @@ export const todos = new Hono()
     const [todo] = await db
       .update(todosTable)
       .set(context.req.valid('json'))
-      .where(eq(todosTable.id, context.req.valid('param').id))
+      .where(ownTodo(context.var.user.id, context.req.valid('param').id))
       .returning()
 
     return todo === undefined ? context.notFound() : context.json(todo)
   })
   .delete('/:id', idParam, async (context) => {
-    await db.delete(todosTable).where(eq(todosTable.id, context.req.valid('param').id))
+    await db.delete(todosTable).where(ownTodo(context.var.user.id, context.req.valid('param').id))
 
     return context.body(null, 204)
   })

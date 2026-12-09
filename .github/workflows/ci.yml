@@ -55,7 +55,7 @@ jobs:
         ${{ github.event_name == 'push' && 'main' || format('pr-{0}',
         github.event.pull_request.number) }}
     outputs:
-      api-url: ${{ steps.url.outputs.api-url }}
+      api-origin: ${{ steps.url.outputs.api-origin }}
       web-origin: ${{ steps.origin.outputs.web-origin }}
     steps:
       - uses: actions/checkout@v7
@@ -80,11 +80,18 @@ jobs:
           "$NEON_PROJECT_ID" --yes --no-env-pull
         env:
           WEB_ORIGIN: ${{ steps.origin.outputs.web-origin }}
+          # A preview signs in with Google through production, the one address Google knows.
+          PRODUCTION_WEB_ORIGIN: ${{ vars.WEB_ORIGIN }}
+          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
       - id: url
         run: |
-          url=$(pnpm --silent neon functions get api --branch "$BRANCH" --project-id "$NEON_PROJECT_ID" -o json |
-            node -p "JSON.parse(require('fs').readFileSync(0)).invocation_url.replace(/\/$/, '') + '/api'")
-          echo "api-url=$url" >> "$GITHUB_OUTPUT"
+          origin=$(pnpm --silent neon functions get api --branch "$BRANCH" --project-id "$NEON_PROJECT_ID" -o json |
+            node -p "new URL(JSON.parse(require('fs').readFileSync(0)).invocation_url).origin")
+          echo "api-origin=$origin" >> "$GITHUB_OUTPUT"
   deploy-web:
     name: deploy the web app
     needs: deploy-api
@@ -98,7 +105,8 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       TARGET: ${{ github.event_name == 'push' && 'production' || 'preview' }}
       PROD: ${{ github.event_name == 'push' && '--prod' || '' }}
-      VITE_API_URL: ${{ needs.deploy-api.outputs.api-url }}
+      # vercel.ts rewrites /api to it.
+      API_ORIGIN: ${{ needs.deploy-api.outputs.api-origin }}
       WEB_ORIGIN: ${{ needs.deploy-api.outputs.web-origin }}
     steps:
       - uses: actions/checkout@v7
