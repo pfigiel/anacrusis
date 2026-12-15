@@ -1,14 +1,25 @@
-import { sendWithBrevo } from './brevo'
-import type { SendEmail } from './email'
-import { sendWithMailpit } from './mailpit'
+import { createTransport } from 'nodemailer'
 
-const brevoApiKey = process.env.BREVO_API_KEY
-const mailpitUrl = process.env.MAILPIT_URL
+type Email = {
+  to: string
+  subject: string
+  text: string
+}
 
-// To move to another provider, add its module beside brevo.ts and pick it here by its own variable.
-export const sendEmail: SendEmail =
-  brevoApiKey === undefined
-    ? mailpitUrl === undefined
-      ? () => Promise.reject(new Error('Set BREVO_API_KEY or MAILPIT_URL to send email'))
-      : sendWithMailpit(mailpitUrl)
-    : sendWithBrevo(brevoApiKey)
+const port = Number(process.env.SMTP_PORT)
+const user = process.env.SMTP_USER
+
+// The same SMTP for every server: Mailpit locally, Brevo once deployed.
+const transport = createTransport({
+  host: process.env.SMTP_HOST,
+  port,
+  secure: port === 465,
+  // Mailpit takes mail without a login; a server that wants one gets it only over TLS.
+  requireTLS: user !== undefined,
+  auth: user === undefined ? undefined : { user, pass: process.env.SMTP_PASSWORD },
+})
+
+export const sendEmail = async ({ to, subject, text }: Email) => {
+  // EMAIL_FROM reads "Name <address>", which nodemailer takes as it is.
+  await transport.sendMail({ from: process.env.EMAIL_FROM, to, subject, text })
+}

@@ -81,14 +81,13 @@ running one again is safe and brings back whatever drifted.
    migrate and deploy the API: production from `main`, and for every pull request a preview on a
    database branch of its own, which the web app's preview calls and which goes when the pull
    request closes.
-5. Run `pnpm setup:auth` and follow it, before the first push that deploys: the API will not deploy
-   without what it sets. It gives the API a secret to sign sessions with, then asks for:
-   - a [Brevo](https://brevo.com) API key, for sending email, and the address it sends from. One
-     Brevo account serves every app, so reuse its key; one allowed only to send email is enough. The
-     address must be a sender confirmed in Brevo, and the script sends it a test email before saving
-     anything. Brevo's IP blocking has to be off, at https://app.brevo.com/security/authorised_ips:
-     the API sends from Neon, whose addresses are not fixed.
-   - a Google OAuth client for Google sign-in, made in the Google Cloud console by steps the script
-     prints: Google has no API for it.
+5. Run `pnpm setup:email` and follow it: the API will not deploy without what it sets. It asks for a
+   [Brevo](https://brevo.com) SMTP login and key and the address email comes from, by steps it
+   prints; one Brevo account serves every app. The address must be a sender confirmed in Brevo, and
+   the script sends it a test email before saving anything.
+6. Run `pnpm setup:auth` and follow it, before the first push that deploys: the API will not deploy
+   without what it sets either. It gives the API a secret to sign sessions with, then asks for a
+   Google OAuth client for Google sign-in, made in the Google Cloud console by steps the script
+   prints: Google has no API for it.
 
-   Running it again keeps whatever you choose not to replace.
+   Running either again keeps whatever you choose not to replace.

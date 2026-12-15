@@ -1,5 +1,12 @@
 import { defineConfig, devices } from '@playwright/test'
-import { apiOrigin, apiPort, appPort, appUrl, databaseUrl, mailpitUrl } from './support/servers'
+import {
+  apiOrigin,
+  apiPort,
+  appPort,
+  appUrl,
+  databaseUrl,
+  mailpitSmtpPort,
+} from './support/servers'
 
 const repoRoot = new URL('../..', import.meta.url).pathname
 
@@ -23,7 +30,7 @@ export default defineConfig({
         PORT: String(apiPort),
         WEB_ORIGIN: appUrl,
         DATABASE_URL: databaseUrl,
-        MAILPIT_URL: mailpitUrl,
+        SMTP_PORT: String(mailpitSmtpPort),
       },
     },
     {

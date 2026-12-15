@@ -5,8 +5,9 @@ export type Props = {
   className?: string
   type?: 'text' | 'email'
   autoComplete?: string
+  readOnly?: boolean
   value: string
-  onChange: (value: string) => void
+  onChange?: (value: string) => void
 }
 
 export const TextInput = ({
@@ -14,6 +15,7 @@ export const TextInput = ({
   className,
   type = 'text',
   autoComplete,
+  readOnly,
   value,
   onChange,
 }: Props) => (
@@ -22,7 +24,8 @@ export const TextInput = ({
     className={className}
     type={type}
     autoComplete={autoComplete}
+    readOnly={readOnly}
     value={value}
-    onChange={(event) => onChange(event.currentTarget.value)}
+    onChange={(event) => onChange?.(event.currentTarget.value)}
   />
 )
