@@ -10,14 +10,16 @@ Setup and commands are in the [workspace README](../../README.md); where a new f
 
 | Path                     | What lives there                                                      |
 | ------------------------ | --------------------------------------------------------------------- |
+| `src/features`           | The product, one folder per domain                                    |
 | `src/routes`             | Routing only — a path, its params, what loads before a screen renders |
 | `src/locales`            | Merges each domain's catalogs into one per locale                     |
 | `src/App.tsx`            | The providers every screen sits inside                                |
 | `src/routing/router.tsx` | The router                                                            |
 
-`src/shell` frames every screen in ui-kit's `AppShell`, a header over the content; `src/auth` signs
-users in and out; `src/home` is the home screen, which greets the visitor, asks the API's health
-check whether it is up and shows `src/todos`, the user's todo list.
+`src/features/shell` frames every screen in ui-kit's `AppShell`, a header over the content;
+`src/features/auth` signs users in and out; `src/features/home` is the home screen, which greets the
+visitor, asks the API's health check whether it is up and shows `src/features/todos`, the user's
+todo list.
 
 ## Routing
 

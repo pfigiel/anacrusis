@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ResetPasswordScreen } from '@/auth/components/ResetPasswordScreen'
+import { ResetPasswordScreen } from '@/features/auth/components/ResetPasswordScreen'
 
 type Search = { token?: string }
 

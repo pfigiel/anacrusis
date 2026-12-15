@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Badge, Heading } from '@anacrusis/ui-kit'
-import { healthQuery } from '@/home/api/health-query'
-import { TodoList } from '@/todos/components/TodoList'
+import { healthQuery } from '@/features/home/api/health-query'
+import { TodoList } from '@/features/todos/components/TodoList'
 import classes from './HomeScreen.module.css'
 
 export const HomeScreen = () => {

@@ -2,8 +2,8 @@ import { useQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AppShell } from '@anacrusis/ui-kit'
-import { sessionQuery } from '@/auth/api/session-query'
-import { SignOutButton } from '@/auth/components/SignOutButton'
+import { sessionQuery } from '@/features/auth/api/session-query'
+import { SignOutButton } from '@/features/auth/components/SignOutButton'
 import classes from './Shell.module.css'
 
 type Props = {
