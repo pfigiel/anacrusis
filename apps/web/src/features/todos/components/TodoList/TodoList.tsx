@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button, Checkbox, Heading, TextInput } from '@anacrusis/ui-kit'
-import { addTodo, changeTodo, deleteTodo, todosQuery } from '@/todos/api/todos'
+import { addTodo, changeTodo, deleteTodo, todosQuery } from '@/features/todos/api/todos'
 import classes from './TodoList.module.css'
 
 export const TodoList = () => {

@@ -7,12 +7,23 @@ follow the `claude-md` skill in
 
 ## Structure
 
+### Features
+
+Put every domain in its own folder under `src/features`, and leave the rest of `src` to what wires
+the app together: routing, the locale catalogs, the providers.
+
+- ✅ `src/features/todos/api/todos.ts`
+- ❌ `src/todos/api/todos.ts` beside `src/routing`
+
+A reader of `src` then tells the product from its plumbing at a glance, which a domain folder beside
+`routes` or `locales` hides.
+
 ### Routes
 
 Keep `src/routes` to routing alone: a path, its params handed to a screen, and what must load before
 that screen renders.
 
-- ✅ a route module imports its screen from `@/projects`
+- ✅ a route module imports its screen from `@/features/projects`
 - ❌ a component under `src/routes/projects/`; a domain importing from `src/routes`
 
 Code co-located under the route that shows it is tied to today's URL, and a domain reached from two

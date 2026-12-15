@@ -1,5 +1,5 @@
 import { hashKey, type QueryClient } from '@tanstack/react-query'
-import { sessionQuery } from '@/auth/api/session-query'
+import { sessionQuery } from '@/features/auth/api/session-query'
 
 const sessionHash = hashKey(sessionQuery.queryKey)
 

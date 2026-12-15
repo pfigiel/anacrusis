@@ -3,8 +3,8 @@ import { useNavigate } from '@tanstack/react-router'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button, Heading, Notice, PasswordInput } from '@anacrusis/ui-kit'
-import { authClient } from '@/auth/api/auth-client'
-import { errorMessageKeyOf } from '@/auth/utils/error-message-key-of'
+import { authClient } from '@/features/auth/api/auth-client'
+import { errorMessageKeyOf } from '@/features/auth/utils/error-message-key-of'
 import classes from '../auth-screen.module.css'
 
 type Props = {

@@ -1,5 +1,5 @@
 import { queryOptions } from '@tanstack/react-query'
-import { SignedOutError } from '@/auth/utils/signed-out-error'
+import { SignedOutError } from '@/features/auth/utils/signed-out-error'
 
 export type Todo = { id: number; title: string; done: boolean }
 

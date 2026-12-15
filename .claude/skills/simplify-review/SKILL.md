@@ -35,7 +35,7 @@ its own can still be a second copy of something three folders away.
   well as the words in its name.
 - **Look where reusable code lives:** `packages/ui-kit` for components, tokens and mixins; the same
   domain's `hooks`, `utils`, `api` and `constants` in the app; sibling domains doing the same thing
-  (`auth`, `todos`, `home`, `shell` in `apps/web`; the same modules in `apps/backend`);
+  (`auth`, `todos`, `home`, `shell` in `apps/web/src/features`; the same modules in `apps/backend`);
   `apps/e2e/support` for spec helpers; `packages/*` configs for anything a tool could enforce.
 - **Look at the platform and installed dependencies** — the standard library, the browser, React,
   Mantine through ui-kit, TanStack Router and Query, Hono, Drizzle — before accepting hand-written
@@ -88,7 +88,7 @@ finding has:
 
 ```markdown
 1. **Reuse `Notice` for the sign-in error** — reuse
-   - **Where:** `apps/web/src/auth/components/SignInScreen/SignInScreen.tsx:40-58`
+   - **Where:** `apps/web/src/features/auth/components/SignInScreen/SignInScreen.tsx:40-58`
    - **Now:** the form builds its own error box with an icon and a dimmed message.
    - **Instead:** `<Notice tone="danger">{message}</Notice>` from `@anacrusis/ui-kit`; the module's
      `.error` rules go with it.

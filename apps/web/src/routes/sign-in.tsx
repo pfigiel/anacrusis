@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
-import { sessionQuery } from '@/auth/api/session-query'
-import { SignInScreen } from '@/auth/components/SignInScreen'
+import { sessionQuery } from '@/features/auth/api/session-query'
+import { SignInScreen } from '@/features/auth/components/SignInScreen'
 
 type Search = { error?: string }
 

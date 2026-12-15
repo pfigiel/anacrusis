@@ -1,7 +1,7 @@
-import authEn from '@/auth/locales/en.json'
-import homeEn from '@/home/locales/en.json'
-import shellEn from '@/shell/locales/en.json'
-import todosEn from '@/todos/locales/en.json'
+import authEn from '@/features/auth/locales/en.json'
+import homeEn from '@/features/home/locales/en.json'
+import shellEn from '@/features/shell/locales/en.json'
+import todosEn from '@/features/todos/locales/en.json'
 
 export const defaultLocale = 'en'
 
