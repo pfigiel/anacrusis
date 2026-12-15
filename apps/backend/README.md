@@ -20,7 +20,8 @@ under `/api/auth` is its own.
 
 A route that needs a user takes the `signedIn` middleware, which answers 401 without a session and
 hands the user over as `context.var.user`; `src/todos` is the example, each user seeing only their
-own todos.
+own todos. `src/mailer` sends whatever a user writes to their own address alone, so it cannot relay
+mail to anyone else.
 
 The browser never calls this API across origins. The web app proxies `/api` to it — Vite in
 development, a rewrite in `apps/web/vercel.ts` once deployed — so the session cookie belongs to the
@@ -33,7 +34,8 @@ and why `WEB_ORIGIN`, the web app's address, is the base URL Better Auth signs i
 | `BETTER_AUTH_SECRET`                       | Signs sessions; changing it signs everyone out                                    |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | The Google OAuth client; without them only Google sign-in fails                   |
 | `EMAIL_FROM`                               | Who email comes from, as `Name <address>`                                         |
-| `BREVO_API_KEY`, `MAILPIT_URL`             | Where email goes: Brevo once deployed, Mailpit locally                            |
+| `SMTP_HOST`, `SMTP_PORT`                   | The SMTP server email goes to: Brevo once deployed, Mailpit locally               |
+| `SMTP_USER`, `SMTP_PASSWORD`               | The login, which Brevo needs and Mailpit does not                                 |
 | `PRODUCTION_WEB_ORIGIN`                    | Production's address, through which a pull request's preview signs in with Google |
 
 Google sends a user back only to an address registered with it, and a preview's address is new for
@@ -49,16 +51,15 @@ password is replaced through an emailed link; Google accounts arrive confirmed.
 
 ## Email
 
-`src/email` sends it, and nothing outside that folder knows who delivers it: callers hand
-`sendEmail` an address, a subject and text. [Brevo](https://brevo.com) delivers in production,
-through its HTTP API, which needs no domain of our own — the sender is any address confirmed with
-Brevo once, such as a Gmail one. Locally and in the e2e suite,
-[Mailpit](https://mailpit.axllent.org) from `compose.yaml` keeps every email instead: read
-development's at http://localhost:8025, while the suite has its own on 8026 and opens the links in
-what it receives.
+`src/email` sends it over SMTP, and nothing outside that folder knows who delivers it: callers hand
+`sendEmail` an address, a subject and text. [Brevo](https://brevo.com)'s SMTP relay delivers in
+production, which needs no domain of our own — the sender is any address confirmed with Brevo once,
+such as a Gmail one. Locally and in the e2e suite, [Mailpit](https://mailpit.axllent.org) from
+`compose.yaml` takes the same SMTP and keeps every email instead: read development's at
+http://localhost:8025, while the suite has its own on 8026 and opens the links in what it receives.
 
-`send-email.ts` picks the service from what the environment sets: `BREVO_API_KEY`, else
-`MAILPIT_URL`. Moving to another provider is a module beside `brevo.ts` and a line there.
+Which server gets the email is configuration alone, so moving to another provider is four variables,
+set by `pnpm setup:email` for Brevo.
 
 Brevo's free plan sends 300 a day. Without a domain it rewrites the sender to an `@brevosend.com`
 address, and some of that mail lands in spam: worth a domain once real users depend on it.

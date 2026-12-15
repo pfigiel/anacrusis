@@ -42,6 +42,7 @@ export const Shell = ({ children }: Props) => {
                     activeOptions={{ exact: true }}
                   />
                   <RouterNavLink to="/todos" label={t('shell.navigation.todos')} />
+                  <RouterNavLink to="/mailer" label={t('shell.navigation.mailer')} />
                 </>
               ),
             }

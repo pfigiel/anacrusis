@@ -1,0 +1,11 @@
+{
+  "title": "Mailer",
+  "intro": "Sends an email to your own address.",
+  "to": "To",
+  "subject": "Subject",
+  "text": "Message",
+  "send": "Send",
+  "openMailpit": "Open Mailpit",
+  "sent": "Sent to {{email}}.",
+  "failed": "The email did not go out, try again"
+}

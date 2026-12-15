@@ -3,8 +3,8 @@ import { mailpitUrl } from './servers'
 
 type Search = { messages: { ID: string; Subject: string }[] }
 
-// The link in the newest email to the address with this subject, once it arrives.
-export const linkFrom = async (to: string, subject: string) => {
+// The text of the newest email to the address with this subject, once it arrives.
+export const textFrom = async (to: string, subject: string) => {
   let id: string | undefined
 
   await expect
@@ -23,7 +23,13 @@ export const linkFrom = async (to: string, subject: string) => {
   const message = (await (await fetch(`${mailpitUrl}/api/v1/message/${id}`)).json()) as {
     Text: string
   }
-  const link = /https?:\/\/\S+/.exec(message.Text)?.[0]
+
+  return message.Text
+}
+
+// The link in the newest email to the address with this subject, once it arrives.
+export const linkFrom = async (to: string, subject: string) => {
+  const link = /https?:\/\/\S+/.exec(await textFrom(to, subject))?.[0]
 
   if (link === undefined) throw new Error(`No link in "${subject}" to ${to}`)
 

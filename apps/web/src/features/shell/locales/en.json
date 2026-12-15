@@ -1,1 +1,4 @@
-{ "name": "Anacrusis", "navigation": { "label": "Navigation", "home": "Home", "todos": "Todos" } }
+{
+  "name": "Anacrusis",
+  "navigation": { "label": "Navigation", "home": "Home", "todos": "Todos", "mailer": "Mailer" }
+}

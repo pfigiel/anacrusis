@@ -11,6 +11,7 @@ Setup and commands are in the [workspace README](../../README.md); where a new f
 | Path                     | What lives there                                                      |
 | ------------------------ | --------------------------------------------------------------------- |
 | `src/features`           | The product, one folder per domain                                    |
+| `src/api`                | Requests to the API, shared by every feature                          |
 | `src/routes`             | Routing only — a path, its params, what loads before a screen renders |
 | `src/locales`            | Merges each domain's catalogs into one per locale                     |
 | `src/App.tsx`            | The providers every screen sits inside                                |
@@ -19,7 +20,8 @@ Setup and commands are in the [workspace README](../../README.md); where a new f
 `src/features/shell` frames every screen in ui-kit's `AppShell`: a header over the content and, once
 signed in, a sidebar linking the pages. `src/features/auth` signs users in and out;
 `src/features/home` is the home page, which greets the visitor and asks the API's health check
-whether it is up; `src/features/todos` is the todos page, the user's todo list.
+whether it is up; `src/features/todos` is the todos page, the user's todo list;
+`src/features/mailer` sends an email to the user's own address, which locally lands in Mailpit.
 
 ## Routing
 
