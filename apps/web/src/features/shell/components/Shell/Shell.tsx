@@ -1,10 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
+import { createLink } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { AppShell } from '@anacrusis/ui-kit'
+import { AppShell, NavLink } from '@anacrusis/ui-kit'
 import { sessionQuery } from '@/features/auth/api/session-query'
 import { SignOutButton } from '@/features/auth/components/SignOutButton'
 import classes from './Shell.module.css'
+
+const RouterNavLink = createLink(NavLink)
 
 type Props = {
   children: ReactNode
@@ -26,6 +29,23 @@ export const Shell = ({ children }: Props) => {
             </div>
           ) : null}
         </div>
+      }
+      navigation={
+        session
+          ? {
+              label: t('shell.navigation.label'),
+              links: (
+                <>
+                  <RouterNavLink
+                    to="/"
+                    label={t('shell.navigation.home')}
+                    activeOptions={{ exact: true }}
+                  />
+                  <RouterNavLink to="/todos" label={t('shell.navigation.todos')} />
+                </>
+              ),
+            }
+          : undefined
       }
     >
       {children}

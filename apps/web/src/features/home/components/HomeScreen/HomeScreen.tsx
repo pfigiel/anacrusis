@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Badge, Heading } from '@anacrusis/ui-kit'
 import { healthQuery } from '@/features/home/api/health-query'
-import { TodoList } from '@/features/todos/components/TodoList'
 import classes from './HomeScreen.module.css'
 
 export const HomeScreen = () => {
@@ -23,7 +22,6 @@ export const HomeScreen = () => {
         <Heading order={1}>{t('home.title')}</Heading>
         {apiStatus}
       </header>
-      <TodoList />
     </div>
   )
 }

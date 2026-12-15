@@ -16,10 +16,10 @@ Setup and commands are in the [workspace README](../../README.md); where a new f
 | `src/App.tsx`            | The providers every screen sits inside                                |
 | `src/routing/router.tsx` | The router                                                            |
 
-`src/features/shell` frames every screen in ui-kit's `AppShell`, a header over the content;
-`src/features/auth` signs users in and out; `src/features/home` is the home screen, which greets the
-visitor, asks the API's health check whether it is up and shows `src/features/todos`, the user's
-todo list.
+`src/features/shell` frames every screen in ui-kit's `AppShell`: a header over the content and, once
+signed in, a sidebar linking the pages. `src/features/auth` signs users in and out;
+`src/features/home` is the home page, which greets the visitor and asks the API's health check
+whether it is up; `src/features/todos` is the todos page, the user's todo list.
 
 ## Routing
 
