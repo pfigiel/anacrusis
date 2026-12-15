@@ -3,9 +3,9 @@ import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button, Checkbox, Heading, TextInput } from '@anacrusis/ui-kit'
 import { addTodo, changeTodo, deleteTodo, todosQuery } from '@/features/todos/api/todos'
-import classes from './TodoList.module.css'
+import classes from './TodosScreen.module.css'
 
-export const TodoList = () => {
+export const TodosScreen = () => {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const { data: todos = [] } = useQuery(todosQuery)
@@ -30,8 +30,8 @@ export const TodoList = () => {
   }
 
   return (
-    <section className={classes.root}>
-      <Heading order={2}>{t('todos.title')}</Heading>
+    <div className={classes.root}>
+      <Heading order={1}>{t('todos.title')}</Heading>
       <form className={classes.form} onSubmit={submit}>
         <TextInput
           label={t('todos.new')}
@@ -53,6 +53,6 @@ export const TodoList = () => {
           </li>
         ))}
       </ul>
-    </section>
+    </div>
   )
 }

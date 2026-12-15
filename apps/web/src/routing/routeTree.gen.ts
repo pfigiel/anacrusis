@@ -14,6 +14,7 @@ import { Route as ForgotPasswordRouteImport } from './../routes/forgot-password'
 import { Route as ResetPasswordRouteImport } from './../routes/reset-password'
 import { Route as SignInRouteImport } from './../routes/sign-in'
 import { Route as SignedInIndexRouteImport } from './../routes/_signed-in/index'
+import { Route as SignedInTodosRouteImport } from './../routes/_signed-in/todos'
 
 const SignedInRoute = SignedInRouteImport.update({
   id: '/_signed-in',
@@ -39,17 +40,24 @@ const SignedInIndexRoute = SignedInIndexRouteImport.update({
   path: '/',
   getParentRoute: () => SignedInRoute,
 } as any)
+const SignedInTodosRoute = SignedInTodosRouteImport.update({
+  id: '/todos',
+  path: '/todos',
+  getParentRoute: () => SignedInRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SignedInIndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sign-in': typeof SignInRoute
+  '/todos': typeof SignedInTodosRoute
 }
 export interface FileRoutesByTo {
   '/forgot-password': typeof ForgotPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sign-in': typeof SignInRoute
+  '/todos': typeof SignedInTodosRoute
   '/': typeof SignedInIndexRoute
 }
 export interface FileRoutesById {
@@ -58,19 +66,22 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sign-in': typeof SignInRoute
+  '/_signed-in/todos': typeof SignedInTodosRoute
   '/_signed-in/': typeof SignedInIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/forgot-password' | '/reset-password' | '/sign-in'
+  fullPaths:
+    '/' | '/forgot-password' | '/reset-password' | '/sign-in' | '/todos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/forgot-password' | '/reset-password' | '/sign-in' | '/'
+  to: '/forgot-password' | '/reset-password' | '/sign-in' | '/todos' | '/'
   id:
     | '__root__'
     | '/_signed-in'
     | '/forgot-password'
     | '/reset-password'
     | '/sign-in'
+    | '/_signed-in/todos'
     | '/_signed-in/'
   fileRoutesById: FileRoutesById
 }
@@ -118,14 +129,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignedInIndexRouteImport
       parentRoute: typeof SignedInRoute
     }
+    '/_signed-in/todos': {
+      id: '/_signed-in/todos'
+      path: '/todos'
+      fullPath: '/todos'
+      preLoaderRoute: typeof SignedInTodosRouteImport
+      parentRoute: typeof SignedInRoute
+    }
   }
 }
 
 interface SignedInRouteChildren {
+  SignedInTodosRoute: typeof SignedInTodosRoute
   SignedInIndexRoute: typeof SignedInIndexRoute
 }
 
 const SignedInRouteChildren: SignedInRouteChildren = {
+  SignedInTodosRoute: SignedInTodosRoute,
   SignedInIndexRoute: SignedInIndexRoute,
 }
 

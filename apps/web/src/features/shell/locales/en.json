@@ -1,1 +1,1 @@
-{ "name": "Anacrusis" }
+{ "name": "Anacrusis", "navigation": { "label": "Navigation", "home": "Home", "todos": "Todos" } }

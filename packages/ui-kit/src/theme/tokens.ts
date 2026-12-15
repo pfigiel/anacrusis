@@ -31,7 +31,7 @@ export const tokens = {
   },
   spacing: { xs: '0.25rem', sm: '0.5rem', md: '1rem', lg: '1.5rem', xl: '2rem' },
   radius: { sm: '0.375rem', md: '0.625rem', full: '9999px' },
-  shell: { header: { height: '3.5rem' } },
+  shell: { header: { height: '3.5rem' }, navigation: { width: '15rem' } },
   /** A single column of fields, such as sign-in, and the column a screen's content reads in. */
   column: { width: { narrow: '24rem', wide: '40rem' } },
   motion: { duration: '200ms', easing: 'ease' },

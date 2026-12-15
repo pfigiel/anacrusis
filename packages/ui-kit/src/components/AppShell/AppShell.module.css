@@ -4,7 +4,16 @@
 
 .header {
   display: flex;
+  gap: var(--an-spacing-md);
   align-items: center;
   padding-inline: var(--an-spacing-lg);
   border-bottom-color: var(--an-border-color);
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--an-spacing-xs);
+  padding: var(--an-spacing-md);
+  border-inline-end-color: var(--an-border-color);
 }

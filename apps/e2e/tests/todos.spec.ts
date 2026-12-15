@@ -8,7 +8,7 @@ test('a todo is added, ticked off and deleted, and each change survives a reload
   const todo = page.getByRole('listitem').filter({ hasText: title })
 
   await signUp(page)
-  await page.goto('/')
+  await page.goto('/todos')
   await page.getByLabel('New todo').fill(title)
   await page.getByRole('button', { name: 'Add' }).click()
 
@@ -29,14 +29,14 @@ test('a todo is added, ticked off and deleted, and each change survives a reload
 
 test('a todo is seen only by the user who added it', async ({ browser, page }) => {
   await signUp(page)
-  await page.goto('/')
+  await page.goto('/todos')
   await page.getByLabel('New todo').fill('Private errand')
   await page.getByRole('button', { name: 'Add' }).click()
   await expect(page.getByRole('listitem')).toHaveText(/Private errand/)
 
   const other = await browser.newPage()
   await signUp(other)
-  await other.goto('/')
+  await other.goto('/todos')
 
   await expect(other.getByRole('heading', { name: 'Todos' })).toBeVisible()
   await expect(other.getByRole('listitem')).toHaveCount(0)

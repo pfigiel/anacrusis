@@ -92,7 +92,7 @@ test('a forgotten password is replaced through an emailed link', async ({ page }
 test('a session that ended elsewhere sends the user to sign in', async ({ page }) => {
   const email = await signUp(page)
 
-  await page.goto('/')
+  await page.goto('/todos')
   await expect(page.getByRole('banner')).toContainText(email)
   // What expiry or a password reset on another device leaves behind: a page without a session.
   await page.context().clearCookies()

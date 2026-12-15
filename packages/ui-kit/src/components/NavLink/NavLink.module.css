@@ -1,0 +1,12 @@
+.root {
+  @mixin transition;
+
+  border-radius: var(--an-radius-sm);
+  color: var(--an-text-color-default);
+  transition-property: background-color, color;
+
+  &[aria-current='page'] {
+    background-color: var(--an-accent-color-subtle);
+    color: var(--an-accent-color-default);
+  }
+}
