@@ -376,10 +376,13 @@ Both of those hide the next advisory as well. Delete a waiver in the change that
 
 ### Branches
 
-Commit and push straight to `main`, and open a branch only when asked for one or for a pull request.
+Make every change on a branch and land it through a pull request set to auto-merge, with
+`gh pr merge --auto --merge` right after `gh pr create`. Leave auto-merge off only when asked to.
 
-These are private projects with one developer, where a branch adds a round trip and no reviewer.
-Where a pull request is asked for, [Pull requests](#pull-requests) says how it lands.
+`main` accepts only commits that passed CI, so the pull request is where the checks run before a
+change reaches production, and auto-merge lands it the moment they pass, with no reviewer to wait
+for. A failing check holds the merge: fix it on the branch, and auto-merge picks the fix up.
+[Pull requests](#pull-requests) says how the pull request is written.
 
 ### Commits
 

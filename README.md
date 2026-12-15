@@ -71,7 +71,7 @@ running one again is safe and brings back whatever drifted.
 1. Create an empty GitHub repository and add it as the `origin` remote.
 2. Sign `gh` in to an account that administers the repository, and run `pnpm setup:github`. It
    allows only merge commits, taking their subject from the pull request's title and their body from
-   its description.
+   its description, turns on auto-merge, and makes `main` accept only commits that passed CI.
 3. Run `pnpm setup:vercel` and answer what it asks: a Vercel sign-in in the browser, the team to own
    the project, and a token you create in the Vercel dashboard for GitHub Actions to deploy with. It
    creates the Vercel project for the web app and gives GitHub Actions the secrets to deploy it: a
